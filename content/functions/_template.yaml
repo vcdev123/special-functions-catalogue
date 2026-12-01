@@ -1,0 +1,36 @@
+id: example-function
+title: Example function
+aliases: []
+family: example-family
+status: draft
+summary: "One-sentence description; do not claim completeness."
+notation:
+  canonical: "F(a; x)"
+  conventions: "State normalization, parameter order, and branch conventions."
+definition:
+  expression: ""
+  domain: "Specify the domain and parameter restrictions."
+  conditions: []
+equations: []
+representations:
+  series: []
+  integrals: []
+  generating_functions: []
+properties:
+  recurrences: []
+  derivatives: []
+  transformations: []
+  asymptotics: []
+  orthogonality: []
+  zeros: []
+numerics:
+  methods: []
+  limitations: []
+applications: []
+references: []
+verification:
+  status: not-started
+  checks: []
+  reviewer: null
+  reviewed_on: null
+notes: []
