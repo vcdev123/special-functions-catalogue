@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A research-oriented catalogue of special functions, their definitions, equations, identities, and connections.">
+<title>Special Functions Catalogue</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{color-scheme:light;--ink:#172536;--muted:#627184;--paper:#f4f6f8;--card:#fff;--line:#dfe5eb;--navy:#142b45;--blue:#245b86;--gold:#b58a46;--soft:#eaf1f6;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}a{color:var(--blue)}button,input{font:inherit}
+header{background:var(--navy);color:#f7f5ef;padding:17px max(24px,calc((100vw - 1240px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header .brand{font:22px var(--serif);letter-spacing:.2px}header nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}header a{color:#e8edf0;text-decoration:none}
+.hero{background:linear-gradient(115deg,#183550,#244e70);color:white;padding:66px max(24px,calc((100vw - 1240px)/2)) 54px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#d7b777;font-weight:700}.hero h1{font:clamp(38px,5vw,62px)/1.08 var(--serif);max-width:800px;margin:14px 0}.hero p{max-width:730px;color:#dce6ee;font-size:17px;margin:0 0 24px}.search{display:flex;gap:10px;max-width:740px}.search input{flex:1;min-width:0;padding:14px 16px;border:1px solid #b9c8d4;border-radius:6px;background:white;color:#172536}.search button{border:0;border-radius:6px;padding:0 20px;background:#d8b36f;color:#1a2b3d;font-weight:700;cursor:pointer}
+main{max-width:1240px;margin:34px auto;padding:0 24px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}.stat{background:var(--card);border:1px solid var(--line);padding:17px 19px;border-radius:8px}.stat strong{display:block;font:27px var(--serif);color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:26px}.sidebar,.panel{background:var(--card);border:1px solid var(--line);border-radius:8px}.sidebar{padding:18px;height:max-content;position:sticky;top:18px}.sidebar h2,.panel h2{font:20px var(--serif);margin:0 0 13px}.filters{display:grid;gap:6px}.filter{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:5px;color:#405166;cursor:pointer}.filter:hover,.filter.active{background:var(--soft);color:var(--navy);font-weight:700}.panel{padding:22px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.count{font-size:12px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.entry{border:1px solid var(--line);border-radius:7px;padding:15px 16px;cursor:pointer;transition:border-color .15s,transform .15s}.entry:hover{border-color:#91abc0;transform:translateY(-1px)}.entry h3{font:19px var(--serif);margin:0 0 4px;color:var(--navy)}.entry p{font-size:13px;color:var(--muted);margin:0 0 10px}.tag{display:inline-block;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:#42617c;background:#edf3f7;padding:3px 7px;border-radius:3px}.detail{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:20px}.detail.open{display:block}.detail h3{font:25px var(--serif);margin:0 0 8px}.detail .formula{background:#f7f8fa;border:1px solid var(--line);padding:15px;border-radius:6px;overflow-x:auto;margin:14px 0}.detail button{border:1px solid var(--line);background:white;border-radius:5px;padding:7px 11px;cursor:pointer;color:var(--blue)}
+.notice{border-left:3px solid var(--gold);padding:10px 14px;background:#fbf8f1;color:#5b5141;font-size:12px;margin-top:24px}
+footer{margin-top:50px;padding:26px max(24px,calc((100vw - 1240px)/2));background:#e9edf1;color:#617083;font-size:12px}
+@media(max-width:760px){.hero{padding:44px 20px}.hero p{font-size:15px}.search{flex-direction:column}.search button{padding:12px}.stats{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.sidebar{position:static}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}main{padding:0 16px}.panel{padding:16px}header{padding:14px 18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Special Functions Catalogue</div><nav><a href="#catalogue">Catalogue</a><a href="https://dlmf.nist.gov/" target="_blank" rel="noreferrer">NIST DLMF</a><a href="https://github.com/vcdev123/special-functions-catalogue" target="_blank" rel="noreferrer">Source repository</a></nav></header>
+<section class="hero"><div class="eyebrow">Mathematical reference · Foundation edition</div><h1>The language of special functions.</h1><p>A structured map of the functions that appear throughout analysis, differential equations, mathematical physics, probability, and computation.</p><div class="search"><input id="search" type="search" placeholder="Search functions, aliases, or topics…" aria-label="Search catalogue"><button id="clear">Clear search</button></div></section>
+<main id="catalogue">
+<div class="stats"><div class="stat"><strong id="total">65</strong><span>Function families indexed</span></div><div class="stat"><strong>8</strong><span>Major subject groupings</span></div><div class="stat"><strong>v0.1</strong><span>Repository foundation release</span></div></div>
+<div class="layout"><aside class="sidebar"><h2>Browse by subject</h2><div class="filters" id="filters"></div></aside>
+<section class="panel"><div class="panel-head"><h2>Function index</h2><span class="count" id="count">65 entries</span></div><div class="cards" id="cards"></div><article class="detail" id="detail" aria-live="polite"></article></section></div>
+<div class="notice"><strong>Editorial status:</strong> This is the initial website reconstruction and catalogue index. Entries are not yet uniformly research-complete or independently verified. The project is building claim-level citations, convention records, derivations, and reproducible checks before assigning verified status.</div>
+</main>
+<footer>Special Functions Catalogue · Open mathematical reference project · Maintained by the project owner. Mathematical statements should be checked against the cited source and stated conventions.</footer>
+<script>
+const entries=[
+["Airy functions","Differential-equation solutions","Ai and Bi solve the canonical Airy equation; central to turning-point asymptotics and wave propagation."],
+["Bessel functions","Differential-equation solutions","Cylinder functions J, Y, I, and K, organized by order and branch conventions."],
+["Spherical Bessel functions","Differential-equation solutions","Radial solutions arising from separation of variables in spherical coordinates."],
+["Hankel functions","Differential-equation solutions","Outgoing and incoming cylindrical wave combinations of Bessel functions."],
+["Struve functions","Differential-equation solutions","Inhomogeneous Bessel-type equation solutions with integral and series representations."],
+["Lommel functions","Differential-equation solutions","Particular solutions of inhomogeneous Bessel equations."],
+["Anger and Weber functions","Differential-equation solutions","Solutions associated with noninteger-order Bessel-type equations."],
+["Parabolic cylinder functions","Differential-equation solutions","Weber equation solutions, also related to Hermite functions and quantum oscillators."],
+["Whittaker functions","Differential-equation solutions","Canonical solutions of the confluent hypergeometric differential equation."],
+["Heun functions","Differential-equation solutions","Solutions of Fuchsian equations with four regular singular points and confluent limits."],
+["Mathieu functions","Differential-equation solutions","Periodic and modified solutions of Mathieu's equation."],
+["Spheroidal wave functions","Differential-equation solutions","Angular and radial functions for prolate and oblate spheroidal coordinates."],
+["Coulomb wave functions","Differential-equation solutions","Radial wave functions for Coulomb scattering and bound-state problems."],
+["Legendre polynomials","Orthogonal polynomials","Classical orthogonal polynomials on [-1,1] with constant weight."],
+["Associated Legendre functions","Orthogonal polynomials","Degree-order extensions of Legendre functions, with convention-sensitive phases."],
+["Jacobi polynomials","Orthogonal polynomials","The general classical family underlying several other orthogonal polynomial systems."],
+["Gegenbauer polynomials","Orthogonal polynomials","Ultraspherical polynomials with dimension-dependent harmonic-analysis applications."],
+["Chebyshev polynomials T","Orthogonal polynomials","First-kind Chebyshev polynomials and cosine representation."],
+["Chebyshev polynomials U","Orthogonal polynomials","Second-kind Chebyshev polynomials and sine representation."],
+["Laguerre polynomials","Orthogonal polynomials","Classical polynomials on the positive half-line with exponential weight."],
+["Generalized Laguerre polynomials","Orthogonal polynomials","Parameter-dependent Laguerre family used in radial quantum problems."],
+["Hermite polynomials","Orthogonal polynomials","Gaussian-weight orthogonal polynomials and harmonic-oscillator eigenfunctions."],
+["Generalized Hermite polynomials","Orthogonal polynomials","Extensions of Hermite systems with modified weights."],
+["Zernike polynomials","Orthogonal polynomials","Orthogonal polynomials on the unit disk."],
+["Wilson polynomials","Orthogonal polynomials","A top-level family in the Askey scheme."],
+["Hahn polynomials","Discrete orthogonal polynomials","Finite discrete orthogonal polynomials."],
+["Krawtchouk polynomials","Discrete orthogonal polynomials","Discrete family connected to binomial distributions."],
+["Meixner polynomials","Discrete orthogonal polynomials","Discrete orthogonal family related to negative-binomial weights."],
+["Charlier polynomials","Discrete orthogonal polynomials","Poisson-weight orthogonal polynomials."],
+["Racah polynomials","Discrete orthogonal polynomials","Finite family at the top of the discrete part of the Askey scheme."],
+["Askey–Wilson polynomials","Orthogonal polynomials","A central q-hypergeometric family at the top of the q-Askey scheme."],
+["Spherical harmonics","Angular functions","Orthonormal angular eigenfunctions on the two-sphere."],
+["Spin-weighted spherical harmonics","Angular functions","Spin-weighted angular basis with eth and eth-bar ladder operators."],
+["Vector spherical harmonics","Angular functions","Vector-valued angular basis used in electromagnetic and fluid problems."],
+["Tensor spherical harmonics","Angular functions","Tensorial angular basis for perturbation theory and geometric physics."],
+["Hyperspherical harmonics","Angular functions","Laplacian eigenfunctions on higher-dimensional spheres."],
+["Wigner D-matrices","Angular functions","Matrix elements of irreducible representations of rotations."],
+["Gauss hypergeometric function","Hypergeometric functions","The function 2F1, solving a second-order Fuchsian differential equation."],
+["Confluent hypergeometric M","Hypergeometric functions","Kummer's M function, also denoted 1F1."],
+["Confluent hypergeometric U","Hypergeometric functions","Tricomi's solution of Kummer's equation."],
+["Generalized hypergeometric functions","Hypergeometric functions","The pFq series and its theta-operator differential equation."],
+["Basic hypergeometric series","q-series","q-shifted factorial series and transformation identities."],
+["q-Gamma function","q-series","A q-analogue of the Gamma function with a limiting relation."],
+["q-Bessel functions","q-series","Several q-analogues of Bessel functions; definitions differ by convention."],
+["Meijer G-function","Integral transforms and generalized functions","Mellin–Barnes integral representation encompassing many classical functions."],
+["Fox H-function","Integral transforms and generalized functions","A broad Mellin–Barnes function generalizing the Meijer G-function."],
+["Gamma function","Gamma, beta, and related","Meromorphic continuation of the factorial function."],
+["Beta function","Gamma, beta, and related","Euler beta integral and its relation to Gamma functions."],
+["Polygamma functions","Gamma, beta, and related","Higher logarithmic derivatives of the Gamma function."],
+["Error functions","Error and integral functions","erf, erfc, and related functions from Gaussian integrals."],
+["Dawson function","Error and integral functions","Scaled Gaussian integral with applications in plasma physics."],
+["Fresnel integrals","Error and integral functions","Oscillatory integrals defining the Cornu spiral."],
+["Exponential integrals","Error and integral functions","Ei, E1, and En families with branch-sensitive continuation."],
+["Sine and cosine integrals","Error and integral functions","Oscillatory integral functions Si and Ci."],
+["Incomplete Gamma functions","Gamma, beta, and related","Upper and lower incomplete Gamma functions and regularized forms."],
+["Elliptic integrals","Elliptic and modular functions","Legendre's first, second, and third kinds."],
+["Jacobi elliptic functions","Elliptic and modular functions","sn, cn, dn and their differential and addition identities."],
+["Weierstrass elliptic function","Elliptic and modular functions","Doubly periodic function governed by an algebraic differential equation."],
+["Theta functions","Elliptic and modular functions","Quasi-periodic series central to elliptic and modular analysis."],
+["Riemann zeta function","Zeta, polylogarithms, and number theory","Dirichlet series, analytic continuation, functional equation, and zeros."],
+["Hurwitz zeta function","Zeta, polylogarithms, and number theory","Shifted zeta function related to polygamma and Bernoulli polynomials."],
+["Polylogarithms","Zeta, polylogarithms, and number theory","Series and analytic continuation of Li_s(z)."],
+["Bernoulli numbers and polynomials","Zeta, polylogarithms, and number theory","Generating-function coefficients linked to sums and zeta values."],
+["Euler numbers and polynomials","Zeta, polylogarithms, and number theory","Generating-function family related to alternating sums."],
+["Lambert W function","Transcendental functions","Multivalued inverse of w ↦ w e^w, with infinitely many complex branches."]
+];
+const categories=["All subjects",...new Set(entries.map(e=>e[1]))];
+let active="All subjects",query="";
+const filters=document.getElementById("filters"),cards=document.getElementById("cards"),count=document.getElementById("count"),detail=document.getElementById("detail");
+document.getElementById("total").textContent=entries.length;
+function renderFilters(){filters.innerHTML=categories.map(c=>'<button class="filter '+(active===c?'active':'')+'" data-category="'+c.replace(/&/g,'&amp;')+'">'+c+'</button>').join("");filters.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.category;detail.classList.remove("open");renderFilters();renderCards()}))}
+function renderCards(){const shown=entries.filter(e=>(active==="All subjects"||e[1]===active)&&e.join(" ").toLowerCase().includes(query));count.textContent=shown.length+" entr"+(shown.length===1?"y":"ies");cards.innerHTML=shown.map(e=>'<article class="entry" tabindex="0" role="button" data-title="'+e[0].replace(/"/g,"&quot;")+'"><h3>'+e[0]+'</h3><p>'+e[2]+'</p><span class="tag">'+e[1]+'</span></article>').join("")||'<p>No entries match this search.</p>';cards.querySelectorAll(".entry").forEach(card=>{const open=()=>showDetail(card.dataset.title);card.addEventListener("click",open);card.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}})})}
+function showDetail(title){const e=entries.find(x=>x[0]===title);let extra="This entry is part of the catalogue index. Its full article is being developed with explicit conventions, domains, derivations, claim-level references, and reproducible verification.";let formula="";if(title==="Airy functions"){extra="The standard Airy equation is y''(z) − z y(z) = 0. Ai and Bi are distinguished by their canonical asymptotic behaviour and standard normalization.";formula="\\[y''(z)-z y(z)=0.\\]"}if(title==="Bessel functions"){extra="The Bessel equation of order ν is shown below. The choice of Jν, Yν, Iν, Kν, or Hankel basis depends on the domain, branch convention, and boundary or radiation condition.";formula="\\[z^2y''+zy'+(z^2-\\nu^2)y=0.\\]"}if(title==="Legendre polynomials"){extra="The Legendre differential equation characterizes the polynomial solutions for nonnegative integer degree n.";formula="\\[(1-x^2)y''-2xy'+n(n+1)y=0.\\]"}if(title==="Generalized hypergeometric functions"){extra="With θ = z d/dz, the generalized hypergeometric function satisfies the standard theta-operator equation, subject to the usual interpretation at singular parameter values.";formula="\\[\\left[\\theta\\prod_{j=1}^{q}(\\theta+b_j-1)-z\\prod_{i=1}^{p}(\\theta+a_i)\\right]{}_pF_q=0.\\]"}if(title==="Lambert W function"){extra="Lambert W is multivalued over the complex plane. Branch labels and branch cuts are essential; W₀ is the principal branch.";formula="\\[W(z)e^{W(z)}=z.\\]"}detail.innerHTML='<button id="closeDetail">Close entry</button><h3>'+e[0]+'</h3><span class="tag">'+e[1]+'</span><p>'+e[2]+'</p><p>'+extra+'</p>'+(formula?'<div class="formula">'+formula+'</div>':'')+'<p><a href="https://dlmf.nist.gov/" target="_blank" rel="noreferrer">Consult NIST DLMF for authoritative reference material</a>. This catalogue entry is currently an index-level record, not a completed monograph.</p>';detail.classList.add("open");document.getElementById("closeDetail").addEventListener("click",()=>detail.classList.remove("open"));if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([detail])}
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();detail.classList.remove("open");renderCards()});document.getElementById("clear").addEventListener("click",()=>{document.getElementById("search").value="";query="";renderCards()});renderFilters();renderCards();
+</script>
+</body></html>
