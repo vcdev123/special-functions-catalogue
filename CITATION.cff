@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this catalogue, cite the specific release or commit you consulted."
+title: "Special Functions Catalogue"
+version: 0.1.0
+date-released: 2026-12-01
+abstract: >-
+  An open, research-oriented reference for special functions, their definitions,
+  derivations, analytic properties, identities, asymptotics, numerical methods,
+  applications, and supporting references.
+repository-code: "https://github.com/vcdev123/special-functions-catalogue"
