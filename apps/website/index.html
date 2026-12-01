@@ -17,15 +17,45 @@ main{max-width:1240px;margin:34px auto;padding:0 24px}.stats{display:grid;grid-t
 .notice{border-left:3px solid var(--gold);padding:10px 14px;background:#fbf8f1;color:#5b5141;font-size:12px;margin-top:24px}
 footer{margin-top:50px;padding:26px max(24px,calc((100vw - 1240px)/2));background:#e9edf1;color:#617083;font-size:12px}
 @media(max-width:760px){.hero{padding:44px 20px}.hero p{font-size:15px}.search{flex-direction:column}.search button{padding:12px}.stats{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.sidebar{position:static}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}main{padding:0 16px}.panel{padding:16px}header{padding:14px 18px}}
+
+.lab{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+.lab-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.lab h2{font:26px var(--serif);margin:0 0 6px;color:var(--navy)}
+.lab-intro{max-width:760px;color:var(--muted);font-size:13px;margin:0 0 18px}
+.lab-controls{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;margin:16px 0}
+.lab-controls label{display:grid;gap:5px;font-size:12px;color:#506174}
+.lab-controls select,.lab-controls input{width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;padding:9px;background:#fbfcfd;color:var(--ink)}
+.lab-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lab-actions button{border:1px solid var(--line);border-radius:5px;padding:8px 12px;background:#fff;color:var(--blue);cursor:pointer}
+#sf-plot{display:block;width:100%;height:360px;border:1px solid var(--line);border-radius:6px;cursor:crosshair}
+.lab-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:12px}
+.lab-formula{font-family:Georgia,serif;color:var(--navy);font-size:18px}
+.lab-caveat{margin-top:15px;padding:12px 14px;background:#fbf8f1;border-left:3px solid var(--gold);font-size:12px;color:#5b5141}
+@media(max-width:760px){.lab{padding:16px}.lab-controls{grid-template-columns:1fr 1fr}#sf-plot{height:300px}}
+
 </style>
 </head>
 <body>
-<header><div class="brand">Special Functions Catalogue</div><nav><a href="#catalogue">Catalogue</a><a href="https://dlmf.nist.gov/" target="_blank" rel="noreferrer">NIST DLMF</a><a href="https://github.com/vcdev123/special-functions-catalogue" target="_blank" rel="noreferrer">Source repository</a></nav></header>
+<header><div class="brand">Special Functions Catalogue</div><nav><a href="#catalogue">Catalogue</a><a href="#lab">Interactive lab</a><a href="https://dlmf.nist.gov/" target="_blank" rel="noreferrer">NIST DLMF</a><a href="https://github.com/vcdev123/special-functions-catalogue" target="_blank" rel="noreferrer">Source repository</a></nav></header>
 <section class="hero"><div class="eyebrow">Mathematical reference · Foundation edition</div><h1>The language of special functions.</h1><p>A structured map of the functions that appear throughout analysis, differential equations, mathematical physics, probability, and computation.</p><div class="search"><input id="search" type="search" placeholder="Search functions, aliases, or topics…" aria-label="Search catalogue"><button id="clear">Clear search</button></div></section>
 <main id="catalogue">
 <div class="stats"><div class="stat"><strong id="total">65</strong><span>Function families indexed</span></div><div class="stat"><strong>8</strong><span>Major subject groupings</span></div><div class="stat"><strong>v0.1</strong><span>Repository foundation release</span></div></div>
 <div class="layout"><aside class="sidebar"><h2>Browse by subject</h2><div class="filters" id="filters"></div></aside>
 <section class="panel"><div class="panel-head"><h2>Function index</h2><span class="count" id="count">65 entries</span></div><div class="cards" id="cards"></div><article class="detail" id="detail" aria-live="polite"></article></section></div>
+
+<section class="lab" id="lab">
+  <div class="lab-head"><div><div class="eyebrow">Interactive mathematics · Real domain</div><h2>Special Function Lab</h2><p class="lab-intro">Explore how selected special functions behave as their arguments or parameters change. Select a function, adjust its domain and order, inspect coordinates, and export the sampled data.</p></div><div class="lab-actions"><button id="sf-reset" type="button">Reset view</button><button id="sf-export" type="button">Export CSV</button></div></div>
+  <div class="lab-controls">
+    <label>Function<select id="sf-function"><option value="airy">Airy Ai</option><option value="bessel">Bessel J₀</option><option value="legendre">Legendre Pₙ</option><option value="hermite">Hermite Hₙ</option><option value="erf">Error function erf</option><option value="lambert">Lambert W₀</option></select></label>
+    <label>Polynomial order n <input id="sf-order" type="range" min="0" max="12" value="2"><span id="sf-order-value">2</span></label>
+    <label>Domain minimum <input id="sf-xmin" type="number" step="0.1" value="-8"></label>
+    <label>Domain maximum <input id="sf-xmax" type="number" step="0.1" value="5"></label>
+  </div>
+  <div class="lab-formula" id="sf-formula">Ai(x)</div>
+  <canvas id="sf-plot" aria-label="Interactive plot of a selected special function"></canvas>
+  <div class="lab-meta"><span id="sf-status" role="status">Preparing plot…</span><span id="sf-hover" aria-live="polite">Move over the plot to inspect a point.</span></div>
+  <div class="lab-caveat"><strong>Numerical honesty:</strong> these browser-side formulas are educational approximations for real arguments, not a validated arbitrary-precision library. Series truncation, overflow, cancellation, and branch restrictions can affect results. This lab does not certify identities or provide complex-plane evaluation.</div>
+</section>
 <div class="notice"><strong>Editorial status:</strong> This is the initial website reconstruction and catalogue index. Entries are not yet uniformly research-complete or independently verified. The project is building claim-level citations, convention records, derivations, and reproducible checks before assigning verified status.</div>
 </main>
 <footer>Special Functions Catalogue · Open mathematical reference project · Maintained by the project owner. Mathematical statements should be checked against the cited source and stated conventions.</footer>
@@ -106,4 +136,5 @@ function renderCards(){const shown=entries.filter(e=>(active==="All subjects"||e
 function showDetail(title){const e=entries.find(x=>x[0]===title);let extra="This entry is part of the catalogue index. Its full article is being developed with explicit conventions, domains, derivations, claim-level references, and reproducible verification.";let formula="";if(title==="Airy functions"){extra="The standard Airy equation is y''(z) − z y(z) = 0. Ai and Bi are distinguished by their canonical asymptotic behaviour and standard normalization.";formula="\\[y''(z)-z y(z)=0.\\]"}if(title==="Bessel functions"){extra="The Bessel equation of order ν is shown below. The choice of Jν, Yν, Iν, Kν, or Hankel basis depends on the domain, branch convention, and boundary or radiation condition.";formula="\\[z^2y''+zy'+(z^2-\\nu^2)y=0.\\]"}if(title==="Legendre polynomials"){extra="The Legendre differential equation characterizes the polynomial solutions for nonnegative integer degree n.";formula="\\[(1-x^2)y''-2xy'+n(n+1)y=0.\\]"}if(title==="Generalized hypergeometric functions"){extra="With θ = z d/dz, the generalized hypergeometric function satisfies the standard theta-operator equation, subject to the usual interpretation at singular parameter values.";formula="\\[\\left[\\theta\\prod_{j=1}^{q}(\\theta+b_j-1)-z\\prod_{i=1}^{p}(\\theta+a_i)\\right]{}_pF_q=0.\\]"}if(title==="Lambert W function"){extra="Lambert W is multivalued over the complex plane. Branch labels and branch cuts are essential; W₀ is the principal branch.";formula="\\[W(z)e^{W(z)}=z.\\]"}detail.innerHTML='<button id="closeDetail">Close entry</button><h3>'+e[0]+'</h3><span class="tag">'+e[1]+'</span><p>'+e[2]+'</p><p>'+extra+'</p>'+(formula?'<div class="formula">'+formula+'</div>':'')+'<p><a href="https://dlmf.nist.gov/" target="_blank" rel="noreferrer">Consult NIST DLMF for authoritative reference material</a>. This catalogue entry is currently an index-level record, not a completed monograph.</p>';detail.classList.add("open");document.getElementById("closeDetail").addEventListener("click",()=>detail.classList.remove("open"));if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([detail])}
 document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();detail.classList.remove("open");renderCards()});document.getElementById("clear").addEventListener("click",()=>{document.getElementById("search").value="";query="";renderCards()});renderFilters();renderCards();
 </script>
+<script src="lab.js"></script>
 </body></html>
