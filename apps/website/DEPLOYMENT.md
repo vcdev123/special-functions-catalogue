@@ -1,0 +1,1 @@
+The Vercel project is configured to serve this directory as the application root. This file documents the deployment boundary; the static entry point is index.html.
