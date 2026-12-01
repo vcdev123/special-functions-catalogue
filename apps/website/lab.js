@@ -61,6 +61,7 @@
   const evaluate=(x)=>definitions[select.value].fn(x,Number(order.value));
   function draw(){
     const def=definitions[select.value], lo=Number(xmin.value), hi=Number(xmax.value), n=Number(order.value);
+    if(!Number.isFinite(lo)||!Number.isFinite(hi)||hi<=lo){ctx.clearRect(0,0,canvas.width,canvas.height);status.textContent="Choose a finite domain with maximum greater than minimum.";output.textContent="Plot paused: invalid domain.";return;}
     order.disabled=!["legendre","hermite"].includes(select.value); orderOut.textContent=n;
     $("sf-formula").textContent=def.formula+(order.disabled?"":` · n = ${n}`);
     const dpr=window.devicePixelRatio||1, w=Math.max(320,canvas.clientWidth), h=360;
