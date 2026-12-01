@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specialfunctionscatalogue.vercel.app/schemas/function-entry.schema.json",
+  "title": "Special Functions Catalogue function entry",
+  "type": "object",
+  "required": ["id", "title", "status", "summary", "notation", "definition", "references", "verification"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "title": {"type": "string", "minLength": 1},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "family": {"type": "string"},
+    "status": {"enum": ["draft", "review-needed", "verified", "deprecated"]},
+    "summary": {"type": "string", "minLength": 1},
+    "notation": {
+      "type": "object",
+      "required": ["canonical", "conventions"],
+      "properties": {
+        "canonical": {"type": "string"},
+        "conventions": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "definition": {
+      "type": "object",
+      "required": ["expression", "domain"],
+      "properties": {
+        "expression": {"type": "string"},
+        "domain": {"type": "string"},
+        "conditions": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "equations": {"type": "array", "items": {"type": "object"}},
+    "representations": {"type": "object"},
+    "properties": {"type": "object"},
+    "numerics": {"type": "object"},
+    "applications": {"type": "array", "items": {"type": "string"}},
+    "references": {"type": "array", "items": {"type": "object"}},
+    "verification": {
+      "type": "object",
+      "required": ["status", "checks"],
+      "properties": {
+        "status": {"enum": ["not-started", "in-progress", "passed", "failed", "partially-verified"]},
+        "checks": {"type": "array", "items": {"type": "object"}},
+        "reviewer": {"type": ["string", "null"]},
+        "reviewed_on": {"type": ["string", "null"], "format": "date"}
+      },
+      "additionalProperties": true
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
